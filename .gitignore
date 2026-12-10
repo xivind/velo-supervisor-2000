@@ -38,5 +38,17 @@ graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
 # graphify - rebuildable incremental build cache, not worth tracking
 graphify-out/cache/ast/
 
+# graphify - size/mtime shortcut in front of the content hash, rewritten on every
+# hook run; mtimes change on checkout, so it never helps another clone. The
+# semantic cache it fronts is keyed by content hash and stays tracked.
+graphify-out/cache/stat-index.json
+
+# graphify - lock held while a rebuild runs (holds its PID), never meant to be tracked
+graphify-out/.rebuild.lock
+
+# graphify - provisional community names from hook rebuilds, keyed on community ids
+# that shift with every re-clustering; curated names stay in .graphify_labels.json
+graphify-out/.graphify_labels.pending.json
+
 # python bytecode, anywhere in the tree
 __pycache__/
